@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FolioCraft - Student Portfolio Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>FolioCraft</h1>
+      <p>Interactive Student Portfolio Builder</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="sampleBtn">Sample Data</button>
+      <button type="button" id="themeBtn">Dark Mode</button>
+      <button type="button" id="resetBtn">Reset</button>
+      <button type="button" id="printBtn" class="primary">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ========== FORM ========== -->
+    <form id="portfolioForm" novalidate>
+      <div class="completion">
+        <div class="completion-head">
+          <label for="completionBar">Profile Completion</label>
+          <span id="completionText"></span>
+        </div>
+        <progress id="completionBar" value="0" max="100"></progress>
+      </div>
+
+      <fieldset>
+        <legend>Photo and Template</legend>
+
+        <label for="photoInput">Profile Photo (JPG/PNG, max 1 MB)</label>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png">
+        <small class="error" id="photoInput-error"></small>
+        <button type="button" id="removePhotoBtn">Remove Photo</button>
+
+        <label for="template">Portfolio Template</label>
+        <select id="template">
+          <option value="classic">Classic</option>
+          <option value="banner">Banner</option>
+          <option value="minimal">Minimal</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Personal Details</legend>
+
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" maxlength="50" placeholder="e.g. Ali Ahmed">
+        <small class="error" id="fullName-error"></small>
+
+        <label for="title">Headline *</label>
+        <input type="text" id="title" maxlength="60" placeholder="e.g. Software Engineering Student">
+        <small class="error" id="title-error"></small>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" placeholder="name@example.com">
+        <small class="error" id="email-error"></small>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="0300-1234567">
+        <small class="error" id="phone-error"></small>
+
+        <label for="about">About Me * <span id="aboutCount" class="count">0/300</span></label>
+        <textarea id="about" rows="4" maxlength="300" placeholder="Write 2-3 lines about yourself"></textarea>
+        <small class="error" id="about-error"></small>
+      </fieldset>
+
+      <fieldset>
+        <legend>Social Links</legend>
+
+        <label for="github">GitHub</label>
+        <input type="url" id="github" placeholder="https://github.com/username">
+        <small class="error" id="github-error"></small>
+
+        <label for="linkedin">LinkedIn</label>
+        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+        <small class="error" id="linkedin-error"></small>
+
+        <label for="website">Personal Website</label>
+        <input type="url" id="website" placeholder="https://yourname.com">
+        <small class="error" id="website-error"></small>
+      </fieldset>
+
+      <fieldset>
+        <legend>Education</legend>
+
+        <label for="degree">Degree / Program *</label>
+        <input type="text" id="degree" maxlength="60" placeholder="e.g. BS Software Engineering">
+        <small class="error" id="degree-error"></small>
+
+        <label for="institute">Institute *</label>
+        <input type="text" id="institute" maxlength="100" placeholder="Your university name">
+        <small class="error" id="institute-error"></small>
+
+        <label for="year">Graduation Year</label>
+        <input type="text" id="year" inputmode="numeric" maxlength="4" placeholder="2030">
+        <small class="error" id="year-error"></small>
+      </fieldset>
+
+      <fieldset>
+        <legend>Skills</legend>
+        <label for="skillInput">Add a skill (press Enter)</label>
+        <div class="row">
+          <input type="text" id="skillInput" maxlength="30" placeholder="e.g. HTML">
+          <button type="button" id="addSkillBtn">Add</button>
+        </div>
+        <small class="error" id="skillInput-error"></small>
+        <ul id="skillList" class="chips"></ul>
+      </fieldset>
+
+      <fieldset>
+        <legend>Projects</legend>
+        <div id="projectInputs"></div>
+        <button type="button" id="addProjectBtn">+ Add Project</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Experience / Extracurriculars</legend>
+        <div id="experienceInputs"></div>
+        <button type="button" id="addExperienceBtn">+ Add Experience</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Certifications &amp; Achievements</legend>
+        <div id="certificateInputs"></div>
+        <button type="button" id="addCertificateBtn">+ Add Certification / Achievement</button>
+      </fieldset>
+
+      <p id="formMessage" role="status"></p>
+    </form>
+
+    <!-- ========== LIVE PREVIEW ========== -->
+    <section class="preview-area" aria-label="Live preview">
+      <article id="preview">
+        <header class="p-header">
+          <img id="p-photo" class="hidden" alt="Profile photo">
+          <h2 id="p-name"></h2>
+          <p id="p-title"></p>
+          <p id="p-contact" class="p-contact"></p>
+          <p id="p-social" class="p-contact"></p>
+        </header>
+        <section id="p-aboutSec">
+          <h3>About Me</h3>
+          <p id="p-about"></p>
+        </section>
+        <section id="p-eduSec">
+          <h3>Education</h3>
+          <p><strong id="p-degree"></strong></p>
+          <p id="p-institute"></p>
+        </section>
+        <section id="p-experienceSec">
+          <h3>Experience &amp; Extracurriculars</h3>
+          <div id="p-experience"></div>
+        </section>
+        <section id="p-skillSec">
+          <h3>Skills</h3>
+          <ul id="p-skills" class="chips"></ul>
+        </section>
+        <section id="p-projectSec">
+          <h3>Projects</h3>
+          <div id="p-projects"></div>
+        </section>
+        <section id="p-certificateSec">
+          <h3>Certifications &amp; Achievements</h3>
+          <div id="p-certificates"></div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <script src="validation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+/* ===== Theme colours ===== */
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --accent: #4f46e5;
+  --accent-soft: #e0e7ff;
+  --error: #dc2626;
+  --success: #15803d;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #475569;
+  --accent: #818cf8;
+  --accent-soft: #312e81;
+  --error: #f87171;
+  --success: #4ade80;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.topbar h1 { color: var(--accent); }
+.topbar p { color: var(--muted); font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--card);
+}
+
+/* ===== Layout ===== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* ===== Form ===== */
+fieldset {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+legend { font-weight: bold; color: var(--accent); padding: 0 6px; }
+label { display: block; font-size: 14px; margin: 8px 0 4px; }
+.count { float: right; color: var(--muted); }
+
+input, textarea, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); }
+input.invalid, textarea.invalid { border-color: var(--error); }
+input.valid, textarea.valid { border-color: var(--success); }
+.error { display: block; color: var(--error); font-size: 13px; min-height: 18px; }
+
+.row { display: flex; gap: 8px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.chips li {
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.chips li button { border: none; background: none; padding: 0 0 0 8px; }
+
+.entry-box {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.completion {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px 14px;
+  margin-bottom: 16px;
+}
+.completion-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; font-size: 14px; }
+.completion-head label { margin: 0; font-weight: bold; }
+progress { display: block; width: 100%; height: 10px; margin-top: 6px; accent-color: var(--accent); }
+
+#formMessage { font-weight: bold; min-height: 24px; }
+#formMessage.bad { color: var(--error); }
+#formMessage.good { color: var(--success); }
+
+/* ===== Preview ===== */
+.preview-area { min-width: 0; }
+#preview {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 8px solid var(--accent);
+  border-radius: 10px;
+  padding: 32px;
+  overflow-wrap: anywhere;
+}
+.p-header { text-align: center; margin-bottom: 20px; }
+.p-header h2 { font-size: 30px; }
+#p-title { color: var(--accent); font-weight: 600; }
+.p-contact { color: var(--muted); font-size: 14px; }
+#preview section { margin-top: 18px; }
+#preview h3 {
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+}
+#p-about { white-space: pre-line; }
+.p-entry { margin-bottom: 12px; }
+.p-meta { color: var(--muted); font-size: 14px; }
+.p-contact a, .p-entry a { color: var(--accent); }
+.p-entry a { font-size: 14px; }
+.hidden { display: none; }
+
+/* ===== Photo ===== */
+#p-photo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+#p-photo.hidden { display: none; }
+
+/* ===== Template: Banner ===== */
+#preview.banner .p-header {
+  background: var(--accent);
+  color: var(--card);
+  padding: 20px;
+  border-radius: 8px;
+}
+#preview.banner .p-header #p-title,
+#preview.banner .p-header .p-contact,
+#preview.banner .p-header a { color: var(--card); }
+#preview.banner #p-photo { border-color: var(--card); }
+
+/* ===== Template: Minimal ===== */
+#preview.minimal { font-family: Georgia, "Times New Roman", serif; border-top-width: 1px; }
+#preview.minimal .p-header { text-align: left; }
+#preview.minimal #p-photo { border-radius: 8px; border-width: 1px; }
+#preview.minimal h3 { border-bottom: 1px solid var(--border); }
+
+/* ===== Mobile ===== */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  #preview { position: static; max-height: none; padding: 20px; }
+}
+
+/* ===== Print ===== */
+@page { size: A4; margin: 15mm; }
+
+@media print {
+  /* Paper par hamesha light colours */
+  body, body.dark {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --text: #000000;
+    --muted: #444444;
+    --border: #cccccc;
+    --accent: #3730a3;
+    --accent-soft: #e0e7ff;
+  }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar, #portfolioForm { display: none; }
+  .layout { display: block; margin: 0; padding: 0; max-width: none; }
+  #preview {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border: none;
+    padding: 0;
+  }
+  .p-entry, #p-eduSec { break-inside: avoid; }
+  #preview h3 { break-after: avoid; }
+}
